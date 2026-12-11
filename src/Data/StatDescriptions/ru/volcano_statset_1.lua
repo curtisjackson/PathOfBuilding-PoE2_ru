@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{10,10}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус воздействия - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус воздействия - {0} м",["limit"]={{"#","#"}}}},
+	["volcano_fires_projectiles_every_x_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Выпускает снаряды каждую секунду или при мощном ударе",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Выпускает снаряды каждые {0} секунд(-ы) или при мощном ударе",["limit"]={{"#","#"}}}},
+	["volcano_initial_explosion_number_of_additional_projectiles_per_additional_stage"]={{["text"]="Начальное извержение выпускает {0} дополнительных \\nснаряда(-ов) за каждую дополнительную стадию",["limit"]={{1,"#"}}}},
+	["volcano_slam_unscalable_limit"]={{["text"]="Вулкан разрушается после {0} мощного удара",["limit"]={{1,1}}},{["text"]="Вулкан разрушается после {0} мощных ударов",["limit"]={{2,"#"}}}},
+}

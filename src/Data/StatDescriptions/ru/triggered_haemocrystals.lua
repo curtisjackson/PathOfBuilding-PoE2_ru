@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус взрыва - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус взрыва - {0} м",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Гемокристаллы взрываются через {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Гемокристаллы взрываются через {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["support_haemocrystals_crystal_creation_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Гемокристаллы создаются случайно в радиусе {0} м от поглощенного кровотечения",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Гемокристаллы создаются случайно в радиусе {0} м от поглощенного кровотечения",["limit"]={{"#","#"}}}},
+	["support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage"]={{["text"]="Наносит немасштабируемый физический урон в размере, равном наивысшему ожидаемому оставшемуся урону от кровотечения на цели",["limit"]={{100,100}}},{["text"]="Наносит немасштабируемый физический урон в размере {0}% от наивысшего ожидаемого оставшегося урона от кровотечения на цели",["limit"]={{"#","#"}}}},
+}

@@ -169,7 +169,7 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 	if text then
 		local fontToUse
 		if main.showFlavourText then
-			fontToUse = font or "VAR"
+			fontToUse = RUSSIAN.font(text, font or "VAR")
 		else
 			fontToUse = "VAR"
 		end

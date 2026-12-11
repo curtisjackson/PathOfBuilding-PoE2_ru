@@ -1,0 +1,6 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус поглощения трупов - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус поглощения трупов - {0} м",["limit"]={{"#","#"}}}},
+	["feast_of_flesh_number_of_corpses"]={{["text"]="Поглощаемых трупов: {0:+d}",["limit"]={{1,1}},["gem_quality"]=true},{["text"]="Поглощаемых трупов: {0:+d}",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Поглощает вплоть до 1 трупа",["limit"]={{1,1}}},{["text"]="Поглощает вплоть до {0} трупов",["limit"]={{"#","#"}}}},
+	["feast_of_flesh_recover_X_life_per_corpse_consumed feast_of_flesh_recover_X_mana_per_corpse_consumed feast_of_flesh_recovery_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=3},["text"]="Регенерирует {0} здоровья и {1} маны в течение {2} секунды за каждый поглощенный труп",["limit"]={{"#","#"},{"#","#"},{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=3},["text"]="Регенерирует {0} здоровья и {1} маны в течение {2} секунд за каждый поглощенный труп",["limit"]={{"#","#"},{"#","#"},{"#","#"}}}},
+}

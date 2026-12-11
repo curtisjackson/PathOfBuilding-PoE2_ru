@@ -6,6 +6,7 @@
 --
 
 local startTime = GetTime()
+RUSSIAN = LoadModule("Modules/Russian")
 APP_NAME = "Path of Building (PoE2)"
 
 SetWindowTitle(APP_NAME)
@@ -82,7 +83,7 @@ function launch:OnInit()
 		end
 	end
 
-	if not self.devMode and not firstRunFile then
+	if not firstRunFile and not RUSSIAN and not self.devMode then
 		-- Run a background update check if developer mode is off
 		self:CheckForUpdate(true)
 	end
@@ -335,6 +336,14 @@ function launch:ApplyUpdate(mode)
 end
 
 function launch:CheckForUpdate(inBackground)
+	-- The installed locale is tied to this PoB release.
+	if RUSSIAN then
+		self.lastUpdateCheck = GetTime()
+		if not inBackground then
+			self:ShowPrompt(1, 1, 1, "Эта локализация предназначена для PoB2 0.25.0.")
+		end
+		return
+	end
 	if self.updateCheckRunning then
 		return
 	end

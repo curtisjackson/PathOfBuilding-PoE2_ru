@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["skill_hollow_shell_spent_ward_%_to_grant_as_guard"]={{["text"]="Пульс дарует дополнительную оборону в размере {0}% от потраченного пунического барьера",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Пульс расходует 100% от вашего рунического барьера и дарует союзникам\\nоборону в размере {0}% от потраченного пунического барьера",["limit"]={{"#","#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус импульса - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус импульса - {0} м",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="{0:+d} секунд(-ы) к длительности обороны",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность обороны - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность обороны - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["hollow_shell_per_target_cooldown_ms"]={{["text"]="Не может действовать на одну и ту же цель чаще одного раза в секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Не может действовать на одну и ту же цель чаще одного раза каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+}

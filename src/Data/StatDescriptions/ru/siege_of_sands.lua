@@ -1,0 +1,9 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["sandstorm_waltz_stage_gain_delay_ms"]={{[1]={["k"]="milliseconds_to_seconds",["v"]=1},["text"]="Получает стадию каждую {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds",["v"]=1},["text"]="Получает стадию каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["sandstorm_waltz_attack_speed_+%_final_per_stage"]={{["text"]="Получает стадии на {0}% быстрее за стадию\\nСвойства скорости атаки также применяются к частоте получения стадий",["limit"]={{1,"#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="Получает стадии на {0}% медленнее за стадию\\nСвойства скорости атаки также применяются к частоте получения стадий",["limit"]={{"#",-1}}}},
+	["sandstorm_waltz_max_stages"]={{["text"]="Максимум стадий: {0}",["limit"]={{"#","#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к ширине рывка",["limit"]={{10,10}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к ширине рывка",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Ширина рывка - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Ширина рывка - {0} м",["limit"]={{"#","#"}}}},
+	["active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"]={{["text"]="Wind Blades немедленно активируются на пораженных врагах, нанося на {0}% больше урона",["limit"]={{1,"#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="Wind Blades немедленно активируются на пораженных врагах, нанося на {0}% меньше урона",["limit"]={{"#",-1}}}},
+	["killing_blows_will_slice_enemies"]={{["text"]="Смертельные удары расчленяют врагов",["limit"]={{"#","#"}}}},
+}

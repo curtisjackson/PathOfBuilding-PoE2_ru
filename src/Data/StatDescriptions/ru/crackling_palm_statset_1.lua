@@ -1,0 +1,6 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["thunderfist_number_of_bolts_delays thunderfist_bolt_delay_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=2},["text"]="-{1} секунд(-ы) к времени перезарядки разрядов",["limit"]={{0,0},{"#",-1}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=2},["text"]="Создает разряд молнии, когда вы наносите урон от удара без оружия в ближнем бою, но не чаще {0} раза в {1} секунд(-ы)",["limit"]={{1,1},{1,"#"}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=2},["text"]="Создает разряд молнии, когда вы наносите урон от удара без оружия в ближнем бою, но не чаще {0} раз в {1} секунд(-ы)",["limit"]={{2,"#"},{1,"#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус действия заряда - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус действия заряда - {0} м",["limit"]={{"#","#"}}}},
+	["active_skill_base_physical_damage_%_to_convert_to_lightning"]={{["text"]="{0}% физического урона болта становится уроном от молнии",["limit"]={{1,"#"}}}},
+}

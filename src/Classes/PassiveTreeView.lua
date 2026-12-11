@@ -1642,9 +1642,10 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	if node.unlockConstraint and node.unlockConstraint.ascendancy then
 		tooltip.tooltipHeader = "ORACLE_" .. tooltip.tooltipHeader
 	end
-	local nodeName = node.dn
+	local localizedNode = RUSSIAN.passive(node)
+	local nodeName = localizedNode and localizedNode.name or node.dn
 	if main.showFlavourText then
-		nodeName = "^xF8E6CA" .. node.dn
+		nodeName = "^xF8E6CA" .. nodeName
 	end
 	tooltip.center = true
 	tooltip:AddLine(24, launch.devModeAlt and (node.iname .. " ["..node.id.."]") or nodeName, "FONTIN")
@@ -1947,8 +1948,16 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
+		local translatedLines = { }
+		if localizedNode and not mNode.conqueredBy and not launch.devModeAlt then
+			local en = data.describeStats(localizedNode.stats, "passive_skill_stat_descriptions")
+			local ru = data.describeStats(localizedNode.stats, "passive_skill_stat_descriptions", nil, true)
+			if #en == #ru then
+				for i, line in ipairs(en) do translatedLines[line] = ru[i] end
+			end
+		end
 		for i, line in ipairs(mNode.sd) do
-			addModInfoToTooltip(mNode, i, line, localIncEffect)
+			addModInfoToTooltip(mNode, i, translatedLines[line] or line, localIncEffect)
 		end
 		-- add child tooltip for skills
 		self.skillTooltip:Clear()

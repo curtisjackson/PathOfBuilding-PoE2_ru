@@ -1,0 +1,12 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус бури - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус бури - {0} м",["limit"]={{"#","#"}}}},
+	["active_skill_base_secondary_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{10,10}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус удара - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус удара - {0} м",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность бури - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность бури - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["lightning_storm_hit_frequency_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp",["v"]=1},["text"]="Наносит удар по одной цели каждую {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp",["v"]=1},["text"]="Наносит удар по одной цели каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["lightning_storm_hit_prevention_duration_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может наносить удар по каждому врагу только каждую {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может наносить удар по каждому врагу только каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["stormhunt_maximum_number_of_storms_allowed"]={{["text"]="Лимит Покровов бури: {0}",["limit"]={{1,1}}},{["text"]="Лимит Покровов бури: {0}",["limit"]={{2,"#"}}}},
+	["virtual_stormhunt_maximum_number_of_storms_allowed"]={{["text"]="Лимит Штормовых покровов@{0}",["limit"]={{"#","#"}}}},
+	["physical_damage_taken_%_as_lightning"]={{["text"]="Вы и союзники получаете {0}% от физического урона от ударов в виде урона от молнии, пока вы находитесь в буре",["limit"]={{"#","#"}}}},
+	["hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud"]={{["text"]="Вы и союзники накапливаете на {0}% больше шкалы электризации, пока вы находитесь в буре",["limit"]={{"#","#"}}}},
+}

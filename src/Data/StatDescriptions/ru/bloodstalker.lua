@@ -1,0 +1,8 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус Касания смерти - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус Касания смерти - {0} м",["limit"]={{"#","#"}}}},
+	["base_skill_buff_movement_speed_+%_to_apply"]={{["text"]="{0}% повышение скорости передвижения в состоянии скрытности",["limit"]={{1,"#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="{0}% снижение скорости передвижения в состоянии скрытности",["limit"]={{"#",-1}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="{0:+d} секунд(-ы) к длительности выделения добычи",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Ваша добыча выделяется на {0} секунду",["limit"]={{"#","#"}}}},
+	["bloodstalker_%_maximum_life_recovered_on_marked_kill"]={{["text"]="Восстанавливает {0}% от максимума здоровья, когда ваша добыча погибает",["limit"]={{"#","#"}}}},
+	["skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill skill_cannot_reset_cooldown_charges_when_above_X_level"]={{["text"]="Убийство врага обнуляет перезарядку этого умения, если у него\\nне было доступных зарядов и вы не находитесь в состоянии скрытности",["limit"]={{"#","#"},{0,0}}},{["text"]="Убийство врага обнуляет перезарядку этого умения, если у него\\nне было доступных зарядов, вы не находитесь в состоянии скрытности и вы {1} уровня или ниже",["limit"]={{"#","#"},{"#","#"}}}},
+}

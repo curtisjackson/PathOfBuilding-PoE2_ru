@@ -1,0 +1,9 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус удара - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус удара - {0} м",["limit"]={{"#","#"}}}},
+	["base_cooldown_modifiable_repeat_interval_ms sword_assault_buried_blades_to_consume_per_interval"]={{["text"]="Разжижжает вкопанный клинок каждую секунду",["limit"]={{1000,1000},{1,1}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Разжижжает вкопанный клинок каждые {0} секунд(-ы)",["limit"]={{1,"#"},{1,1}}},{["text"]="Разжижжает вкопанных клинков каждую секунду: {1}",["limit"]={{1000,1000},{"#","#"}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Разжижжает вкопанных клинков каждые {0} секунд(-ы): {1}",["limit"]={{1,"#"},{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность Парящего меча - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность Парящего меча - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={{["text"]="Свойства скорости перезарядки умений также применяются\\nк частоте разжижжения Вкопанного клинка",["limit"]={{"#","#"}}}},
+	["sword_assault_surpassing_chance_%_to_generate_another_blade_per_additional_projectile"]={{["text"]="Свойства количества снарядов вместо этого даруют {0}% к превосходящему шансу получения дополнительного Парящего меча",["limit"]={{"#","#"}}}},
+	["maximum_sword_assault_projectiles"]={{["text"]="Вы можете иметь максимум {0} парящий меч",["limit"]={{1,1}}},{["text"]="Вы можете иметь максимум {0} парящих меча",["limit"]={{"#","#"}}}},
+}

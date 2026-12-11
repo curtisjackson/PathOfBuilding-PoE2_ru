@@ -11,7 +11,7 @@ function CheckBoxClass:CheckBoxControl(anchor, rect, label, changeFunc, tooltipT
 	self:Control(anchor, rect)
 	self:TooltipHost(tooltipText)
 	self.label = label
-	self.labelWidth = DrawStringWidth(self.width - 4, "VAR", label or "") + 5
+	self.labelWidth = DrawStringWidth(self.width - 4, "VAR", RUSSIAN.ui(label or "")) + 5
 	self.changeFunc = changeFunc
 	self.state = initialState
 	self.checkImage = nil
@@ -95,7 +95,7 @@ function CheckBoxClass:Draw(viewPort, noTooltip)
 	else
 		SetDrawColor(0.33, 0.33, 0.33)
 	end
-	local label = self:GetProperty("label")
+	local label = RUSSIAN.ui(self:GetProperty("label"))
 	if label then
 		if self.labelRight then
 			DrawString(x + size + 5, y + 2, "LEFT", size - 4, "VAR", label)

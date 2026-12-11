@@ -1535,12 +1535,12 @@ function buildMode:UpdateClassDropdowns(treeVersion)
 		for i = 0, #class.classes do
 			local ascendClass = class.classes[i]
 			t_insert(ascendancies, {
-				label = ascendClass.name,
+				label = RUSSIAN.name(ascendClass.name),
 				ascendClassId = i,
 			})
 		end
 		t_insert(self.controls.classDrop.list, {
-			label = class.name,
+			label = RUSSIAN.name(class.name),
 			classId = classId,
 			ascendancies = ascendancies,
 		})
@@ -2075,7 +2075,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 	if controls.warnings then controls.warnings.shown = #controls.warnings.lines > 0 end
 	controls.statSet.shown = false
 	if #controls.mainSocketGroup.list == 0 then
-		controls.mainSocketGroup.list[1] = { val = 1, label = "<No skills added yet>" }
+		controls.mainSocketGroup.list[1] = { val = 1, label = "<Добавьте умения>" }
 		controls.mainSkill.shown = false
 		controls.mainSkillPart.shown = false
 		controls.mainSkillMineCount.shown = false
@@ -2092,7 +2092,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 			local explodeSource = activeSkill.activeEffect.srcInstance.explodeSource
 			local explodeSourceName = explodeSource and (explodeSource.name or explodeSource.dn)
 			local colourCoded = explodeSourceName and ("From "..colorCodes[explodeSource.rarity or "NORMAL"]..explodeSourceName)
-			t_insert(controls.mainSkill.list, { val = i, label = colourCoded or self.calcsTab.calcs.getActiveSkillDisplayName(activeSkill) })
+			t_insert(controls.mainSkill.list, { val = i, label = colourCoded or RUSSIAN.name(self.calcsTab.calcs.getActiveSkillDisplayName(activeSkill)) })
 		end
 		controls.mainSkill.enabled = #displaySkillList > 1
 		controls.mainSkill.selIndex = mainActiveSkill
@@ -2120,7 +2120,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 					controls.mainSkillPart.shown = true
 					wipeTable(controls.mainSkillPart.list)
 					for i, part in ipairs(activeEffect.grantedEffect.parts) do
-						t_insert(controls.mainSkillPart.list, { val = i, label = part.name })
+						t_insert(controls.mainSkillPart.list, { val = i, label = RUSSIAN.name(part.name) })
 					end
 					controls.mainSkillPart.selIndex = activeEffect.srcInstance["skillPart"..suffix] or 1
 					if activeEffect.grantedEffect.parts[controls.mainSkillPart.selIndex].stages then

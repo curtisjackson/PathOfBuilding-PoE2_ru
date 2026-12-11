@@ -1,0 +1,5 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность положительного эффекта - {0} секунда или до вашей следующей атаки",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность положительного эффекта - {0} секунд(-ы) или до вашей следующей атаки",["limit"]={{"#","#"}}}},
+	["base_secondary_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность фиолетовых огней Чаюлы - +{0} секунд(-ы)",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность фиолетовых огней Чаюлы - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность фиолетовых огней Чаюлы - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+}

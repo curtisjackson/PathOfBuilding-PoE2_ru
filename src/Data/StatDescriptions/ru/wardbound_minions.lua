@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["base_number_of_wardbound_minions_allowed"]={{["text"]="{0:+d} к лимиту барьерных приспешников",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Лимит барьерных приспешников: {0}",["limit"]={{1,1}}},{["text"]="Лимит барьерных приспешников: {0}",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="{0:+d} секунд(-ы) к длительности приспешников",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность приспешников - {0} сеунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность приспешников - {0} сеунд(-ы)",["limit"]={{"#","#"}}}},
+	["wardbound_minion_maximum_number_of_casts"]={{["text"]="{0:+d} сотворений чар перед рассеиванием",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Приспешники рассеиваются после сотворения чар {0} раза",["limit"]={{1,1}}},{["text"]="Приспешники рассеиваются после сотворения чар {0} раз",["limit"]={{2,"#"}}}},
+	["wardbound_minions_summon_minion_for_every_X_runic_ward_spent"]={{["text"]="Призывает одного барьерного приспешника при использовании умения и еще одного дополнительного приспешника за каждые {0} потраченного рунического барьера",["limit"]={{"#","#"}}}},
+}

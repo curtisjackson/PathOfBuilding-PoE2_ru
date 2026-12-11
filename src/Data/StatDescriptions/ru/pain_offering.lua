@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius quality_display_active_skill_base_area_of_effect_radius_is_gem"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу ауры приспешника",["limit"]={{10,10},{0,0}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу ауры приспешника",["limit"]={{"#","#"},{0,0}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус ауры приспешника - {0} м",["limit"]={{10,10},{"#","#"}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус ауры приспешника - {0} м",["limit"]={{"#","#"},{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Время существования шипа - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Время существования шипа - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["pain_offering_attack_and_cast_speed_+%"]={{["text"]="Аура дарует приспешникам {0}% повышение скорости атаки и сотворения чар",["limit"]={{1,"#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="Аура дарует приспешникам {0}% снижение скорости атаки и сотворения чар",["limit"]={{"#",-1}}}},
+	["pain_offering_damage_+%"]={{["text"]="Аура дарует приспешникам {0}% увеличение урона",["limit"]={{1,"#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="Аура дарует приспешникам {0}% уменьшение урона",["limit"]={{"#",-1}}}},
+}

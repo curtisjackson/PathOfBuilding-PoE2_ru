@@ -1,0 +1,5 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус взрыва равен {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус взрыва равен {0} м",["limit"]={{"#","#"}}}},
+	["base_physical_damage_equal_to_%_of_totem_life"]={{["text"]="Взрыв наносит базовый физический урон в размере {0}% от максимума здоровья тотема",["limit"]={{1,"#"}}}},
+}

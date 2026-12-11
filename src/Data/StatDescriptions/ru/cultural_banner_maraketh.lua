@@ -1,0 +1,14 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["base_cultural_banner_initial_spawned_object_count"]={{["text"]="Создает вихрь когда вы размещаете знамя",["limit"]={{1,1}}},{["text"]="Создает вихрей когда вы размещаете знамя: {0}",["limit"]={{"#","#"}}}},
+	["base_cooldown_modifiable_repeat_interval_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Размещенные знамена создают вихрь каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["base_secondary_cooldown_modifiable_repeat_interval_ms"]={{["text"]="Размещенные знамена каждую секунду добавляют стадию вихрю в их области действия",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Размещенные знамена каждые {0} секунд(-ы) добавляют стадию вихрю в их области действия",["limit"]={{"#","#"}}}},
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={{["text"]="Свойства скорости перезарядки умений также применяются\\nк частоте создания вихрей и получения ими стадий",["limit"]={{"#","#"}}}},
+	["active_skill_base_secondary_area_of_effect_radius base_secondary_skill_effect_duration"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},[2]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=2},["text"]="Схлопывание накладывает положительный эффект на союзников в радиусе {0} м на {1} секунд(-ы)",["limit"]={{10,10},{"#","#"}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},[2]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=2},["text"]="Схлопывание накладывает положительный эффект на союзников в радиусе {0} м на {1} секунд(-ы)",["limit"]={{"#","#"},{"#","#"}}}},
+	["cultural_banner_maraketh_buff_base_total_evasion_+_per_10_base_evasion_rating_on_equipped_armour_items"]={{["text"]="Положительный эффект дарует {0:+d} к итоговому уклонению за каждые 10 уклонения на ваших надетых доспехах",["limit"]={{"#","#"}}}},
+	["cultural_banner_maraketh_buff_damage_%_to_gain_as_cold"]={{["text"]="Положительный эффект дарует нанесение {0}% урона в виде дополнительного урона от холода",["limit"]={{"#","#"}}}},
+	["windstorm_base_maximum_number_of_storms"]={{["text"]="Лимит вихрей: {0}",["limit"]={{"#","#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус вихря - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус вихря - {0} м",["limit"]={{"#","#"}}}},
+	["sandstorm_swipe_storm_radius_+_per_stage"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу за каждую дополнительную стадию",["limit"]={{"#","#"}}}},
+	["windstorm_gain_all_damage_%_as_corresponding_element_if_empowered"]={{["text"]="Стихийные Вихри наносят {0}% от урона в виде урона соответствующего типа",["limit"]={{"#","#"}}}},
+}

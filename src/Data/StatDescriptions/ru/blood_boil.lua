@@ -1,0 +1,9 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["blood_boil_application_interval_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Кипящая кровь применяется к не-уникальным врагам в вашем присутствии каждую секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Кипящая кровь применяется к не-уникальным врагам в вашем присутствии каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["blood_boil_phys_damage_per_minute_%_corrupted_blood"]={{[1]={["k"]="per_minute_to_per_second",["v"]=1},["text"]="Наложение Кипящей крови заставляет цели получать {0}% от оскверненной крови на них в виде физического урона за 1 секунду за заряд Кипящей крови",["limit"]={{"#","#"}}}},
+	["blood_boil_%_health_as_corrupted_blood"]={{["text"]="Каждый заряд Кипящей крови на убитых врагах взрывается и накладывает\\nоскверненную кровь в размере {0}% от здоровья убитого врага",["limit"]={{"#","#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус наложения оскверненной крови - {0} м",["limit"]={{1,1}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус наложения оскверненной крови - {0} м",["limit"]={{2,"#"}}}},
+	["blood_boil_explosion_area_+%_final_per_boil"]={{["text"]="На {0}% больше области наложения оскверненной крови\\nза заряд Кипящей крови на убитом враге",["limit"]={{1,"#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="На {0}% меньше области наложения оскверненной крови\\nза заряд Кипящей крови на убитом враге",["limit"]={{"#",-1}}}},
+	["active_skill_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус наложения оскверненной крови@{0} м",["limit"]={{"#","#"}}}},
+}

@@ -79,7 +79,8 @@ end
 
 function SkillListClass:GetRowValue(column, index, socketGroup)
 	if column == 1 then
-		local label = socketGroup.displayLabel or "?"
+		local customLabel = socketGroup.label and socketGroup.label ~= "" and socketGroup.displayLabel
+		local label = customLabel or RUSSIAN.name(socketGroup.displayLabel) or "?"
 		local currentMainSkill = self.skillsTab.build.mainSocketGroup == index
 		local disabled = not socketGroup.enabled
 		if disabled then

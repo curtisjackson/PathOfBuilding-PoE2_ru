@@ -7,6 +7,7 @@ local m_max = math.max
 local m_min = math.min
 
 local GemTooltip = { }
+local ru = RUSSIAN
 
 local function getFontSizes()
 	return main.showFlavourText and 18 or 16, main.showFlavourText and 24 or 20
@@ -64,7 +65,7 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 	end
 
 	if not levelRange and gemInstance.gemData.Tier and gemInstance.gemData.Tier > 0 and not grantedEffect.isLineage and not grantedEffect.hidden then
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Tier: ^7%d", gemInstance.gemData.Tier), "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Ранг: ^7%d", gemInstance.gemData.Tier), "FONTIN SC")
 	end
 	if not levelRange and addReq and not grantedEffect.support then
 		local totalGlobalLevels = 0
@@ -82,10 +83,10 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 		totalGlobalLevels > 0 or
 		(displayInstance.level - gemInstance.level - corruptLevel > 0)
 		then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Level: ^7" .. colorCodes.MAGIC .. totalLevel), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Уровень: ^7" .. colorCodes.MAGIC .. totalLevel), "FONTIN SC")
 			tooltip:AddLine(fontSizeBig, "   ^7" .. gemInstance.level .. " Levels from Gem" .. ((gemInstance.level >= gemInstance.gemData.naturalMaxLevel) and " (Max)" or ""), "FONTIN SC")
 		else
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Level: ^7" .. totalLevel .. ((gemInstance.level >= gemInstance.gemData.naturalMaxLevel) and " (Max)" or "")), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Уровень: ^7" .. totalLevel .. ((gemInstance.level >= gemInstance.gemData.naturalMaxLevel) and " (Max)" or "")), "FONTIN SC")
 		end
 		if corruptLevel > 0 then
 			tooltip:AddLine(fontSizeBig, colorCodes.MAGIC .. "   +" .. corruptLevel .. " Level from Corruption", "FONTIN SC")
@@ -116,7 +117,7 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 		local gemQuality = gemInstance.quality
 		if gemQuality > 0
 		then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Quality: ^7" .. colorCodes.MAGIC .. "+".. gemQuality .. "%", "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Качество: ^7" .. colorCodes.MAGIC .. "+".. gemQuality .. "%", "FONTIN SC")
 		end
 		if totalGlobalQuality > 0 then
 			tooltip:AddLine(fontSizeBig, colorCodes.MAGIC .. "   +" .. totalGlobalQuality .. "% Quality from Global Modifiers", "FONTIN SC")
@@ -128,14 +129,14 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 	end
 	if not levelRange and grantedEffect.support then
 		if levelStats.manaMultiplier and levelStats.reservationMultiplier and levelStats.manaMultiplier == levelStats.reservationMultiplier then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Cost & Reservation Multiplier: ^7%d%%", levelStats.manaMultiplier + 100), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   " .. ru.statLabel("CostAndReservationMultiplier", "Множитель расхода и удержания ресурсов") .. ": ^7%d%%", levelStats.manaMultiplier + 100), "FONTIN SC")
 		elseif levelStats.reservationMultiplier then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Reservation Multiplier: ^7%d%%", levelStats.reservationMultiplier + 100), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   " .. ru.statLabel("ReservationMultiplier", "Множитель удержания ресурсов") .. ": ^7%d%%", levelStats.reservationMultiplier + 100), "FONTIN SC")
 		elseif levelStats.manaMultiplier then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Cost Multiplier: ^7%d%%", levelStats.manaMultiplier + 100), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   " .. ru.statLabel("CostMultiplier", "Множитель расхода ресурсов") .. ": ^7%d%%", levelStats.manaMultiplier + 100), "FONTIN SC")
 		end
 		if levelStats.spiritReservationFlat then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Additional Reservation: ^7%d Spirit", levelStats.spiritReservationFlat), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   " .. ru.statLabel("ReservationFromSupport", "Дополнительное удержание") .. ": ^7%d духа", levelStats.spiritReservationFlat), "FONTIN SC")
 		end
 	else
 		if gemInstance.skillMinion and not levelRange then
@@ -146,10 +147,10 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 			end
 		end
 		if levelStats.spiritReservationFlat then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Reservation: ^7%s Spirit", valueOrRange("spiritReservationFlat")), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Удержание: ^7%s духа", valueOrRange("spiritReservationFlat")), "FONTIN SC")
 		end
 		if levelStats.spiritReservationPercent then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Reservation: ^7%s%% Spirit", valueOrRange("spiritReservationPercent", "%.1f")), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Удержание: ^7%s%% духа", valueOrRange("spiritReservationPercent", "%.1f")), "FONTIN SC")
 		end
 		local cost
 		for _, res in ipairs(data.costs) do
@@ -164,14 +165,14 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 			end
 		end
 		if cost then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Cost: ^7" .. cost, "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Расход ресурсов: ^7" .. cost, "FONTIN SC")
 		end
 	end
 
 	if levelStats.cooldown then
-		local line = colorCodes.GEMINFO .. string.format("   Cooldown Time: ^7%s sec", valueOrRange("cooldown", "%.2f"))
+		local line = colorCodes.GEMINFO .. string.format("   Перезарядка: ^7%s сек.", valueOrRange("cooldown", "%.2f"))
 		if levelStats.storedUses and levelStats.storedUses > 1 then
-			line = line .. string.format(" (%s uses)", valueOrRange("storedUses"))
+			line = line .. string.format(" (использований: %s)", valueOrRange("storedUses"))
 		end
 		tooltip:AddLine(fontSizeBig, line, "FONTIN SC")
 	end
@@ -183,23 +184,23 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 	end
 	if gemInstance.gemData.tags.attack then
 		if levelStats.attackSpeedMultiplier then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Speed: ^7%s%% of base", valueOrRange("attackSpeedMultiplier", nil, 100)), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Скорость атаки: ^7%s%% от базовой", valueOrRange("attackSpeedMultiplier", nil, 100)), "FONTIN SC")
 		end
 		if levelStats.attackTime then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Time: ^7%s sec", valueOrRange("attackTime", "%.2f", nil, 1000)), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Время атаки: ^7%s сек.", valueOrRange("attackTime", "%.2f", nil, 1000)), "FONTIN SC")
 		end
 		if levelStats.baseMultiplier then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Damage: ^7%s%% of base", valueOrRange("baseMultiplier", "%g", nil, nil, 100)), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Урон от атаки: ^7%s%% от базового", valueOrRange("baseMultiplier", "%g", nil, nil, 100)), "FONTIN SC")
 		end
 	elseif not grantedEffect.hidden then
 		if (grantedEffect.castTime or 0) > 0 then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Cast Time: ^7%.2f sec", grantedEffect.castTime), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Время применения: ^7%.2f сек.", grantedEffect.castTime), "FONTIN SC")
 		else
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Cast Time: ^7Instant", "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Время применения: ^7мгновенно", "FONTIN SC")
 		end
 	end
 	if levelStats.critChance then
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Critical Hit Chance: ^7%s%%", valueOrRange("critChance", "%.2f")), "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Шанс крит. попадания: ^7%s%%", valueOrRange("critChance", "%.2f")), "FONTIN SC")
 	end
 	if not levelRange and addReq then
 		local reqLevel = grantedEffect.levels[gemInstance.level] and grantedEffect.levels[gemInstance.level].levelRequirement or 1
@@ -209,16 +210,17 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 			calcLib.getGemStatRequirement(reqLevel, gemInstance.gemData.reqInt, grantedEffect.support))
 	end
 	if gemInstance.gemData.weaponRequirements and not grantedEffect.hidden then
-		tooltip:AddLine(fontSizeBig, "   ^x7F7F7FRequires: ^7" .. gemInstance.gemData.weaponRequirements, "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, "   ^x7F7F7FТребуется: ^7" .. ru.tags(gemInstance.gemData.weaponRequirements), "FONTIN SC")
 	end
 	tooltip.center = true
-	if grantedEffect.description then
+	local description = ru.description(gemInstance.gemData, grantedEffect)
+	if description then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMDESCRIPTION .. grantedEffect.description, "FONTIN ITALIC")
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMDESCRIPTION .. description, "FONTIN ITALIC")
 	end
 	if displayInstance.corrupted == true then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeBig, colorCodes.NEGATIVE .. "Corrupted", "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.NEGATIVE .. "Осквернено", "FONTIN SC")
 	end
 end
 
@@ -229,14 +231,14 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 	local statSetLevel = statSet.levels[levelRange and gemInstance.level or displayInstance.level] or statSet.levels[1] or { }
 	if not (index == 1 and statSet.label == grantedEffect.name) and statSet.label ~= "" and not noLabel then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. statSet.label, "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. ru.name(statSet.label), "FONTIN SC")
 		tooltip:AddSeparator(10)
 	end
 	if statSetLevel.critChance then
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("Critical Hit Chance: ^7%.2f%%", statSetLevel.critChance), "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("Шанс крит. попадания: ^7%.2f%%", statSetLevel.critChance), "FONTIN SC")
 	end
 	if statSetLevel.baseMultiplier then
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("Attack Damage: ^7%d%%", statSetLevel.baseMultiplier * 100), "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("Урон от атаки: ^7%d%%", statSetLevel.baseMultiplier * 100), "FONTIN SC")
 	end
 	if build.data.describeStats then
 		if not noLabel then tooltip:AddSeparator(10) end
@@ -255,7 +257,7 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 		else
 			stats = calcLib.buildSkillInstanceStats(displayInstance, grantedEffect, statSet, includeAltQualityStats)
 		end
-		local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope)
+		local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope, nil, true)
 		local altQualityStatColor = { }
 		if includeAltQualityStats then
 			for _, stat in ipairs(grantedEffect.altQualityStats or { }) do
@@ -295,7 +297,7 @@ local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, i
 		if stat.stat and stat.value then
 			local stats = { [stat.stat] = 20 * stat.value }
 			local statSet = grantedEffect.statSets[(stat.statSetIndexes[1] or 0) + 1] or grantedEffect.statSets[1]
-			local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope, true)
+			local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope, true, true)
 			for _, line in ipairs(descriptions) do
 				local statName = lineMap[line] or stat.stat
 				if not addedHeader then
@@ -345,21 +347,21 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	end
 
 	if grantedEffect.name:match("^Spectre:") or grantedEffect.name:match("^Companion:") then
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. (gemInstance.displayEffect and gemInstance.displayEffect.nameSpec or gemInstance.gemData.name), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. (gemInstance.displayEffect and gemInstance.displayEffect.nameSpec or ru.gem(gemInstance.gemData)), "FONTIN SC")
 	else
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. gemInstance.gemData.name, "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. ru.gem(gemInstance.gemData), "FONTIN SC")
 	end
-	tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. gemInstance.gemData.gemType, "FONTIN SC")
+	tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. ru.ui(gemInstance.gemData.gemType), "FONTIN SC")
 	tooltip:AddSeparator(8)
 	if grantedEffect.legacy then
-		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Legacy Gem", "FONTIN SC")
-		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Gem only exists in Standard League", "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Устаревший камень", "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Доступен только в лиге Стандарт", "FONTIN SC")
 	end
 	if gemInstance.gemData.tagString ~= "" then
-		tooltip:AddLine(fontSizeBig, "   ^x7F7F7F" .. gemInstance.gemData.tagString, "FONTIN")
+		tooltip:AddLine(fontSizeBig, "   ^x7F7F7F" .. ru.tags(gemInstance.gemData.tagString), "FONTIN")
 	end
 	if gemInstance.gemData.gemFamily then
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Category: ^7" .. gemInstance.gemData.gemFamily, "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Категория: ^7" .. ru.name(gemInstance.gemData.gemFamily), "FONTIN SC")
 	end
 	-- Default mode preserves the old GemSelectControl tooltip. levelRange is only for passive-tree granted skills.
 	addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, true, levelRange)
@@ -369,7 +371,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 		if not additional.support then
 			if additional.name ~= "" then
 				tooltip:AddSeparator(10)
-				tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. additional.name, "FONTIN SC")
+				tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. ru.effect(additional), "FONTIN SC")
 			end
 			tooltip:AddSeparator(10)
 			addGrantedEffectInfo(tooltip, build, gemInstance, additional, nil, levelRange)

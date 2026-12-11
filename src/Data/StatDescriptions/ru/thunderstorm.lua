@@ -1,0 +1,12 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус бури - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус бури - {0} м",["limit"]={{"#","#"}}}},
+	["active_skill_base_secondary_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{10,10}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус удара - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус удара - {0} м",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность бури - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность бури - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["lightning_storm_hit_frequency_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp",["v"]=1},["text"]="Наносит удар по одной цели каждую {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp",["v"]=1},["text"]="Наносит удар по одной цели каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["lightning_storm_hit_prevention_duration_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может наносить удар по каждому врагу только каждую {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может наносить удар по каждому врагу только каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["thunderstorm_wet_debuff_cannot_apply_to_targets_above_level"]={{["text"]="Не может накладывать Промокание на врагов выше {0} уровня",["limit"]={{"#","#"}}}},
+	["virtual_lightning_storm_max_number_of_storms"]={{["text"]="Лимит Гроз@{0}",["limit"]={{"#","#"}}}},
+	["base_secondary_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность промокания на целях - {0} секунда",["limit"]={{"#","#"}}}},
+	["lightning_storm_max_number_of_storms"]={{["text"]="Лимит Гроз - {0}",["limit"]={{1,1}}},{["text"]="Лимит Гроз - {0}",["limit"]={{2,"#"}}}},
+}

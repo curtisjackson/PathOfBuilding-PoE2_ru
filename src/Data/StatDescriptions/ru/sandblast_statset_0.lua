@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус диска - {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус диска - {0} м",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="{0:+d} секунда к длительности диска",["limit"]={{1000,1000}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="{0:+d} секунд(-ы) к длительности диска",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность диска - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность диска - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["sand_disk_final_area_of_effect_+%_final"]={{["text"]="Диски получают вплоть до на {0}% больше области действия в течение своей базовой длительности",["limit"]={{1,"#"}}},{["text"]="Диски теряют вплоть до {0}% области действия в течение своей базовой длительности",["limit"]={{"#",-1}}}},
+	["sand_disk_hit_frequency_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp",["v"]=1},["text"]="Диск наносит удар каждую секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp",["v"]=1},["text"]="Диск наносит удар каждые {0} секунд(-ы)",["limit"]={{1,"#"}}}},
+}

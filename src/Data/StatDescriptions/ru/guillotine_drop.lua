@@ -1,0 +1,6 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius quality_display_active_skill_base_area_of_effect_radius_is_gem"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{10,10},{0,0}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="{0:+d} м к радиусу воздействия",["limit"]={{"#","#"},{0,0}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус воздействия равен {0} м",["limit"]={{10,10},{"#","#"}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус воздействия равен {0} м",["limit"]={{"#","#"},{"#","#"}}}},
+	["gain_executioner_buff_chance_%_per_monster_power_on_killing_blow"]={{["text"]="{0}% шанс за уровень угрозы врага получить эффект Палача на 20 секунд при нанесении смертельного удара",["limit"]={{1,"#"}}}},
+	["skill_unscalable_fall_time_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Задержка падения гильотины - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Задержка падения гильотины - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+}

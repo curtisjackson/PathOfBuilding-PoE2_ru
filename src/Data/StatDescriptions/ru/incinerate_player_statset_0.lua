@@ -1,0 +1,11 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Длина конуса равна {0} м",["limit"]={{10,10}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Длина конуса равна {0} м",["limit"]={{"#","#"}}}},
+	["active_skill_compounding_ignites"]={{["text"]="Поджоги от однократного использования этого умения усугубляются, если не накладываются подожженной землей",["limit"]={{"#","#"}}}},
+	["base_fire_damage_to_deal_per_minute"]={{[1]={["k"]="per_minute_to_per_second",["v"]=1},["text"]="Наносит {0} урона от огня в секунду",["limit"]={{1,"#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность восприимчивости к огню - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность восприимчивости к огню - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["incinerate_fuel_gain_per_mana_spent"]={{["text"]="Получает топлива на {0} секунду за каждую потраченную единицу маны",["limit"]={{1000,1000}}},{["text"]="Получает топлива на {0} миллисекунд(-ы) за каждую потраченную единицу маны",["limit"]={{"#","#"}}}},
+	["incinerate_maximum_fuel"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может накапливать топлива на +{0} секунд(-ы)",["limit"]={{"#","#"}},["gem_quality"]=true},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может накапливать топлива на {0} секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Может накапливать топлива на {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["incinerate_buff_exposure_-_to_total_fire_resistance_per_stack incinerate_maximum_exposure_magnitude"]={{["text"]="Накладывает суммирующуюся восприимчивость к огню при максимуме стадий, снижая сопротивление огню на {0}% за заряд, вплоть до максимума в {1}%",["limit"]={{"#","#"},{"#","#"}}}},
+	["spell_minimum_base_fire_damage spell_maximum_base_fire_damage"]={{["text"]="Поджигает каждые 0.075 секунды как при нанесении от {0} до {1} урона от огня",["limit"]={{"#","#"},{"#","#"}}}},
+}

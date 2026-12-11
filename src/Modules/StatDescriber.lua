@@ -9,6 +9,23 @@ local t_insert = table.insert
 local s_format = string.format
 
 local scopes = { }
+local russianScopes = { }
+
+local function getRussianDescriptions(scopeName, stats)
+	local normalized = scopeName:gsub("^specific_skill_stat_descriptions/", "")
+	if russianScopes[normalized] == nil then
+		local path = "Data/StatDescriptions/ru/" .. normalized
+		local file = io.open(path .. ".lua", "rb")
+		if file then
+			file:close()
+			russianScopes[normalized] = LoadModule(path)
+		else
+			russianScopes[normalized] = false
+		end
+	end
+	local scope = russianScopes[normalized]
+	return scope and scope[table.concat(stats, " ")]
+end
 
 local function getScope(scopeName)
 	if not scopes[scopeName] then
@@ -228,7 +245,7 @@ local function applySpecial(val, spec)
 	end
 end
 
-return function(stats, scopeName, quality)
+return function(stats, scopeName, quality, localized)
 	local rootScope = getScope(scopeName)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
@@ -239,7 +256,7 @@ return function(stats, scopeName, quality)
 				if scope[s] then
 					local descriptor = scope[scope[s]]
 					if descriptor[1] then
-						describeStats[descriptor.stats[1]] = { depth = depth, order = scope[s], description = scope[scope[s]] }
+						describeStats[descriptor.stats[1]] = { depth = depth, order = scope[s], description = descriptor, scope = scope.name }
 					end
 					break
 				end
@@ -265,7 +282,7 @@ return function(stats, scopeName, quality)
 				if type(stats[s]) == "number" then
 					val[i] = { min = stats[s], max = stats[s] }
 				else
-					val[i] = stats[s]
+					val[i] = { min = stats[s].min, max = stats[s].max }
 				end
 				stat = s
 			else
@@ -274,9 +291,21 @@ return function(stats, scopeName, quality)
 			val[i].fmt = "d"
 		end
 		local desc = matchLimit(descriptor.description[1], val, quality)
+		if desc and localized then
+			local russian = getRussianDescriptions(descriptor.scope, descriptor.description.stats)
+			desc = russian and matchLimit(russian, val, quality) or desc
+		end
 		if desc then
 			for _, spec in ipairs(desc) do
 				applySpecial(val, spec)
+			end
+			if localized then
+				for _, value in ipairs(val) do
+					if value.fmt == "s" and RUSSIAN then
+						value.min = RUSSIAN.name(value.min)
+						value.max = RUSSIAN.name(value.max)
+					end
+				end
 			end
 			local statDesc = desc.text:gsub("{(%d)}", function(n) 
 				local v = val[tonumber(n)+1]

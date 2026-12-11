@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["animus_exchange_spend_up_to_X_life animus_exchange_spend_%_maximum_energy_shield animus_exchange_additional_%_spend_per_animus_exchange_stack"]={{["text"]="Жертвует вплоть до {1} энергетического щита",["limit"]={{0,0},{"#","#"},{"#","#"}}},{["text"]="Sacrifices вплоть до {0} здоровья",["limit"]={{"#","#"},{0,0},{"#","#"}}},{["text"]="Sacrifices вплоть до {0} здоровья и {1} энергетического щита",["limit"]={{"#","#"},{"#","#"},{"#","#"}}}},
+	["animus_exchange_gain_%_maximum_life_spent_as_ward animus_exchange_gain_%_maximum_energy_shield_spent_as_ward"]={{["text"]="Дарует рунический барьер в размере {1}% от пожертвованного энергетического щита",["limit"]={{0,0},{"#","#"}}},{["text"]="Дарует рунический барьер в размере {0}% от пожертвованного здоровья",["limit"]={{"#","#"},{0,0}}},{["text"]="Дарует рунический барьер в размере {0}% от пожертвованного здоровья и\\n{1}% от пожертвованного энергетического щита",["limit"]={{"#","#"},{"#","#"}}}},
+	["animus_exchange_damage_taken_goes_to_life_over_4_seconds_%"]={{["text"]="{0}% получаемого урона восполняется в виде здоровья\\nпока у вас есть Чувствительность анимы",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность Чувствительности анимы - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность Чувствительности анимы - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+}

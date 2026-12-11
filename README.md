@@ -6,6 +6,29 @@
   <img alt="Items tab" src="https://github.com/user-attachments/assets/de8e6dc0-1e1a-46c5-b8a4-18877e67d48d" width="48%" />
 </p>
 
+## Русская локализация для PoB2 0.25.0
+
+Ветка `ru-v0.25.0` содержит названия и описания всех 970 камней из русского клиента Path of Exile 2 1.0, русские подсказки для части характеристик и пассивных умений и перевод основных вкладок. Некоторые настройки и расчётные строки отображаются на английском. Игровые тексты принадлежат Grinding Gear Games.
+
+### Установка и запуск на Linux
+
+Распакуйте [официальный Portable.zip для v0.25.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.25.0) в отдельную папку. Выполните команды из корня клона этой ветки, подставив путь к распакованному релизу в `pob_dir`.
+
+```bash
+pob_dir='/полный/путь/к/PathOfBuilding-PoE2-v0.25.0-ru'
+
+git diff --name-only -z v0.25.0 HEAD -- src/ |
+  while IFS= read -r -d '' source; do
+    install -Dm0644 -- "$source" "$pob_dir/${source#src/}" || exit
+  done
+
+flatpak install --user flathub community.pathofbuilding.PathOfBuilding
+flatpak run --filesystem="$pob_dir" --cwd="$pob_dir" \
+  community.pathofbuilding.PathOfBuilding poe2
+```
+
+Русификация рассчитана на этот релиз. Автообновление в русской копии отключено.
+
 ## Download
 Head over to the [Releases](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases) page to download the install wizard or portable zip.
 

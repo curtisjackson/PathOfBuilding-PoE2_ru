@@ -1,0 +1,11 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["walking_calamity_spawn_meteor_every_ms"]={{["text"]="Вызывает метеорит каждую секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Вызывает метеорит каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["walking_calamity_large_meteor_every"]={{[1]={["k"]="negate",["v"]=1},["text"]="-{0} к числу падающих метеоритов перед появлением большого метеорита",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Большой метеорит падает через каждые {0} упавших метеоритов",["limit"]={{2,"#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Метеоры падают в радиусе {0} м",["limit"]={{"#","#"}}}},
+	["walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius walking_calamity_meteor_frequency_+%_cap"]={{["text"]="Метеориты вызываются на {0}% чаще за каждого дополнительного врага в радиусе, вплоть до {1}%",["limit"]={{1,"#"},{1,"#"}}}},
+	["walking_calamity_large_meteor_same_target_prevention_duration_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Большие метеориты могут выбирать целью одного врага только единожды каждую секунду",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Большие метеориты могут выбирать целью одного врага только единожды каждые {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность положительного эффекта - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность положительного эффекта - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["walking_calamity_base_rage_regeneration_per_minute"]={{[1]={["k"]="per_minute_to_per_second_2dp_if_required",["v"]=1},["text"]="Положительный эффект дарует регенерацию {0} свирепости в секунду",["limit"]={{"#","#"}}}},
+	["walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire"]={{["text"]="Положительный эффект дарует {0:+d}% от наносимого урона в виде урона от огня",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Положительный эффект дарует {0}% от наносимого урона в виде урона от огня",["limit"]={{"#","#"}}}},
+}

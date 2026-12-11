@@ -12,6 +12,7 @@ local m_max = math.max
 local m_floor = math.floor
 
 local gemTooltip = LoadModule("Classes/GemTooltip")
+local ru = RUSSIAN
 
 local toolTipText = "Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area"
 
@@ -26,6 +27,7 @@ local GemSelectClass = newClass("GemSelectControl", "EditControl")
 ---@param forceTooltip boolean
 function GemSelectClass:GemSelectControl(anchor, rect, skillsTab, index, changeFunc, forceTooltip)
 	self:EditControl(anchor, rect, nil, nil, "^ %a':-")
+	self.inactiveText = ru.name
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { -1, 0, 18, 0 }, (self.height - 4) * 4)
 	self.controls.scrollBar.y = function()
 		local width, height = self:GetSize()
@@ -150,7 +152,7 @@ function GemSelectClass:BuildList(buf)
 		t_remove(tagsList, 1)
 
 		-- Search for gem name using increasingly broad search patterns
-		local lowerSearch = searchTerm:lower()
+		local lowerSearch = ru.lower(searchTerm)
 		local patternList = {
 			"^ " .. lowerSearch.."$", -- Exact match
 			"^" .. lowerSearch:gsub("%a", " %0%%l+") .. "$", -- Simple abbreviation ("CtF" -> "Cold to Fire")
@@ -160,7 +162,7 @@ function GemSelectClass:BuildList(buf)
 		for i, pattern in ipairs(patternList) do
 			local matchList = { }
 			for gemId, gemData in pairs(self.gems) do
-				if self:FilterSupport(gemId, gemData) and not added[gemId] and ((" "..gemData.name:lower()):match(pattern)) then
+				if self:FilterSupport(gemId, gemData) and not added[gemId] and ((" "..gemData.name:lower()):match(pattern) or (" "..ru.lower(ru.gem(gemData))):match(pattern)) then
 					addThisGem = true
 					if #tagsList > 0 then
 						for _, tag in ipairs(tagsList) do
@@ -357,7 +359,7 @@ function GemSelectClass:SortGemList(gemList)
 	local names = {}
 	for _, gemId in ipairs(gemList) do
 		local gem = gems[gemId]
-		names[gemId] = gem and gem.name or gemId
+		names[gemId] = gem and ru.lower(ru.gem(gem)) or gemId
 	end
 	t_sort(gemList, function(a, b)
 		if sortCache.canSupport[a] == sortCache.canSupport[b] then
@@ -562,7 +564,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 					SetDrawColor(colorCodes.INTELLIGENCE)
 				end
 			end
-			local gemText = gemData and gemData.name or "<No matches>"
+			local gemText = gemData and ru.gem(gemData) or "<Нет совпадений>"
 			DrawString(0, y, "LEFT", height - 4, "VAR", gemText)
 			if gemData then
 				if gemData.grantedEffect.support and self.sortCache.canSupport[gemId] and self.sortCache.dpsColor[gemId] ~= "" then
@@ -712,6 +714,15 @@ end
 function GemSelectClass:OnKeyDown(key, doubleClick)
 	if not self:IsShown() or not self:IsEnabled() then
 		return
+	end
+
+	if key == "v" and IsKeyDown("CTRL") then
+		local text = Paste()
+		if ru.hasCyrillic(text) then
+			-- A pasted Russian name can be searched without changing the saved English name.
+			self:SetText((text:gsub("[%%%^%$%(%)%.%[%]%*%+%?%-]", " "):gsub("%s+", " "):match("^%s*(.-)%s*$")), true)
+			return self
+		end
 	end
 
 	-- for filter overlay buttons

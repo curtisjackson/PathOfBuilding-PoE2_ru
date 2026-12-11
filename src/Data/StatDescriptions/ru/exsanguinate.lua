@@ -1,0 +1,6 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность отрицательного эффекта - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность отрицательного эффекта - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["blood_tendrils_beam_count quality_display_exsanguinate_beam_targets_is_gem"]={{["text"]="Выпускает побеги максимум в {0} цель",["limit"]={{1,1},{"!",0}}},{["text"]="Выпускает побеги максимум в {0} целей",["limit"]={{2,"#"},{"!",0}}},{["text"]="Выпускает побеги максимум в {0:+d} целей",["limit"]={{0,0},{0,0}}},{["text"]="Выпускает побеги максимум в {0:+d} цель",["limit"]={{1,1},{0,0}}},{["text"]="Выпускает побеги максимум в {0:+d} целей",["limit"]={{2,"#"},{0,0}}}},
+	["number_of_chains"]={{["text"]="{0:+d} удар по цепи",["limit"]={{1,1}},["gem_quality"]=true},{["text"]="{0:+d} удара(-ов) по цепи",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Наносит удар по цепи {0} раз",["limit"]={{1,1}}},{["text"]="Наносит удар по цепи {0} раз(-а)",["limit"]={{"#","#"}}}},
+}

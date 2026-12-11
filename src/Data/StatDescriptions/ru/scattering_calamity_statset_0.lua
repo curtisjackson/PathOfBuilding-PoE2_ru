@@ -1,0 +1,7 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["base_secondary_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Интервал межу выпуском искрящихся духов - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Интервал межу выпуском искрящихся духов - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["base_skill_effect_duration"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность зависания - {0} секунда",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Длительность зависания - {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+	["blazing_cluster_maximum_number_of_projectiles_allowed"]={{["text"]="Может накапливать вплоть до {0} искрящихся духов\\n Свойства количества снарядов вместо этого применяются к количеству накапливаемых искрящихся духов",["limit"]={{2,"#"}}}},
+	["ember_fusillade_damage_+%_final_per_ember_fired quality_display_ember_fusilade_is_gem"]={{["text"]="На {0:+d}% больше урона за каждого последовательно выпущенного до этого искрящегося духа",["limit"]={{1,"#"},{0,0}}},{["text"]="На {0}% больше урона за каждого последовательно выпущенного до этого искрящегося духа",["limit"]={{1,"#"},{"#","#"}}},{[1]={["k"]="negate",["v"]=1},["text"]="На {0}% меньше урона за каждого последовательно выпущенного до этого искрящегося духа",["limit"]={{"#",-1},{"#","#"}}}},
+}

@@ -1,0 +1,9 @@
+-- Russian localization data extracted from the installed Path of Exile 2 client.
+return {
+	["mana_required_to_activate_skill"]={{["text"]="Не может быть сотворено, если у вас меньше {0} маны\\nНе может быть сотворено, если уже активно",["limit"]={{"#","#"}}}},
+	["active_skill_base_area_of_effect_radius"]={{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус прицеливания - {0} м",["limit"]={{1000,1000}}},{[1]={["k"]="divide_by_ten_1dp_if_required",["v"]=1},["text"]="Радиус прицеливания - {0} м",["limit"]={{"#","#"}}}},
+	["walking_calamity_spawn_meteor_every_ms"]={{["text"]="Вызывает срабатывание Звездопада каждую секунду, целясь во врагов, если это возможно",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Вызывает срабатывание Звездопада каждые {0} секунд(-ы), целясь во врагов, если это возможно",["limit"]={{"#","#"}}}},
+	["walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius walking_calamity_meteor_frequency_+%_cap"]={{["text"]="{0}% повышение частоты срабатывания Звездопада за каждого врага в радиусе после первого, вплоть до максимума в {1}%",["limit"]={{1,"#"},{1,"#"}}}},
+	["walking_calamity_large_meteor_every"]={{["text"]="Требуется активаций Звездопада для большой звезды: {0:+d}",["limit"]={{"#","#"}},["gem_quality"]=true},{["text"]="Звездопад создает большую звезду каждые {0} срабатывания",["limit"]={{2,"#"}}}},
+	["walking_calamity_large_meteor_same_target_prevention_duration_ms"]={{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Звездопад нельзя активировать для падения большой звезды на одну и ту же цель чаще {0} секунды",["limit"]={{1000,1000}}},{[1]={["k"]="milliseconds_to_seconds_2dp_if_required",["v"]=1},["text"]="Звездопад не может вызывать падение большой звезды на одну и ту же цель чаще {0} секунд(-ы)",["limit"]={{"#","#"}}}},
+}
