@@ -1,5 +1,6 @@
 -- Presentation strings for the Russian locale. PoB's data and save keys stay in English.
 local data = LoadModule("Data/Russian")
+local passiveTree = LoadModule("Data/RussianTree")
 local ru = { }
 
 local labels = {
@@ -181,6 +182,59 @@ end
 function ru.passive(node)
 	local entry = data.passives[node.id]
 	if entry and entry.original == node.dn then return entry end
+end
+
+local function passiveLineKey(text)
+	return (text:gsub("’", "'"):gsub("%s+", " "):match("^%s*(.-)%s*$"):lower())
+end
+
+local function groupDescriptions(lines, statsByLine)
+	local grouped = { }
+	for _, line in ipairs(lines) do
+		local stat = statsByLine[line]
+		if stat then
+			grouped[stat] = grouped[stat] or { }
+			table.insert(grouped[stat], line)
+		end
+	end
+	return grouped
+end
+
+function ru.passiveStats(node, describeStats)
+	local translations = { }
+	local localized = ru.passive(node)
+	if not localized or node.conqueredBy then return translations end
+
+	local english, englishStats = describeStats(localized.stats, "passive_skill_stat_descriptions")
+	local russian, russianStats = describeStats(localized.stats, "passive_skill_stat_descriptions", nil, true)
+	local byStat = groupDescriptions(russian, russianStats)
+	for stat, lines in pairs(groupDescriptions(english, englishStats)) do
+		local translatedLines = byStat[stat]
+		if translatedLines and #lines == #translatedLines then
+			for index, line in ipairs(lines) do
+				translations[passiveLineKey(line)] = translatedLines[index]
+			end
+		end
+	end
+	-- The client has newer templates for some modifiers in the 1.0 tree.
+	for line, translated in pairs(passiveTree.stats[node.id] or { }) do
+		translations[passiveLineKey(line)] = translated
+	end
+	return translations
+end
+
+function ru.passiveStatLine(translations, text)
+	return (text:gsub("[^\r\n]+", function(line)
+		local translated = translations[passiveLineKey(line)]
+		if translated then return translated end
+		local grantedSkill = line:match("^Grants Skill: (.+)$")
+		local name = grantedSkill and data.names[grantedSkill]
+		return name and ("Дарует умение: " .. name) or line
+	end))
+end
+
+function ru.passiveFlavour(text)
+	return passiveTree.flavour[text] or text
 end
 
 function ru.tags(list)

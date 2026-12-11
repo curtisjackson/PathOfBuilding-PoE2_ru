@@ -1679,7 +1679,7 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	if node.type == "Socket" and node.alloc then
 		if node.distanceToClassStart and node.distanceToClassStart > 0 then
 			tooltip:AddSeparator(14)
-			tooltip:AddLine(16, string.format("^7Distance to start: %d", node.distanceToClassStart))
+			tooltip:AddLine(16, string.format("^7Расстояние до начала: %d", node.distanceToClassStart))
 		end
 	end
 end
@@ -1716,19 +1716,19 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 			if node.distanceToClassStart and node.distanceToClassStart > 0 then
 				tooltip:AddSeparator(14)
-				tooltip:AddLine(16, string.format("^7Distance to start: %d", node.distanceToClassStart))
+				tooltip:AddLine(16, string.format("^7Расстояние до начала: %d", node.distanceToClassStart))
 			end
 		elseif not addCompareJewelSection(socket, false) then
 			self:AddNodeName(tooltip, node, build)
 		end
 		tooltip:AddSeparator(14)
 		if socket ~= nil and socket:IsEnabled() then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
+			tooltip:AddLine(14, colorCodes.TIP.."Нажмите правой кнопкой на гнездо, чтобы выбрать самоцвет на вкладке предметов.")
 		end
 
 		self:AddGlobalNodeWarningsToTooltip(tooltip, node, build)
 
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+		tooltip:AddLine(14, colorCodes.TIP.."Удерживайте Shift или Ctrl, чтобы скрыть подсказку.")
 		return
 	end
 
@@ -1736,7 +1736,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	if node.type == "Socket" and not node.alloc then
 		local socket = build.itemsTab:GetSocketAndJewelForNodeID(node.id)
 		if addCompareJewelSection(socket, false) then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+			tooltip:AddLine(14, colorCodes.TIP.."Удерживайте Shift или Ctrl, чтобы скрыть подсказку.")
 			return
 		end
 	end
@@ -1769,6 +1769,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(14)
 	end
 
+	local translatedStats
 	local function addModInfoToTooltip(node, i, line, localIncEffect)
 		if node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
@@ -1811,9 +1812,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				-- line = line .. "  ^8(Effect increased by "..incSmallPassiveSkillEffect.."%)"
 			end
 
+			if translatedStats then
+				line = RUSSIAN.passiveStatLine(translatedStats, line)
+			end
 			if line ~= " " and (node.mods[i].extra or not node.mods[i].list) then
 				local line = colorCodes.UNSUPPORTED..line
-				line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
+				line = main.notSupportedModTooltips and (line .. " ^8(Пока не поддерживается PoB)") or line
 				tooltip:AddLine(fontSizeBig, line, "FONTIN SC")
 			else
 				tooltip:AddLine(fontSizeBig, colorCodes.MAGIC..line, "FONTIN SC")
@@ -1948,16 +1952,11 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
-		local translatedLines = { }
-		if localizedNode and not mNode.conqueredBy and not launch.devModeAlt then
-			local en = data.describeStats(localizedNode.stats, "passive_skill_stat_descriptions")
-			local ru = data.describeStats(localizedNode.stats, "passive_skill_stat_descriptions", nil, true)
-			if #en == #ru then
-				for i, line in ipairs(en) do translatedLines[line] = ru[i] end
-			end
+		if not launch.devModeAlt then
+			translatedStats = RUSSIAN.passiveStats(mNode, data.describeStats)
 		end
 		for i, line in ipairs(mNode.sd) do
-			addModInfoToTooltip(mNode, i, translatedLines[line] or line, localIncEffect)
+			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
 		-- add child tooltip for skills
 		self.skillTooltip:Clear()
@@ -1989,7 +1988,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 
 		if socket ~= nil and socket:IsEnabled() then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
+			tooltip:AddLine(14, colorCodes.TIP.."Нажмите правой кнопкой на гнездо, чтобы выбрать самоцвет на вкладке предметов.")
 		end
 	end
 
@@ -2004,7 +2003,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	-- Flavour text
 	if node.flavourText and main.showFlavourText then
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(fontSizeBig, colorCodes.UNIQUE..node.flavourText, "FONTIN ITALIC")
+		tooltip:AddLine(fontSizeBig, colorCodes.UNIQUE..RUSSIAN.passiveFlavour(node.flavourText), "FONTIN ITALIC")
 	end
 
 	-- Mod differences
@@ -2046,24 +2045,24 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				tooltip:AddLine(14, string.format("^7No changes from %s this node%s.", node.alloc and "unallocating" or "allocating", node.intuitiveLeapLikesAffecting == 0 and pathLength > 1 and " or the nodes leading to it" or ""))
 			end
 		end
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to disable the display of stat differences.")
+		tooltip:AddLine(14, colorCodes.TIP.."Нажмите Ctrl+D, чтобы скрыть изменения характеристик.")
 	else
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
+		tooltip:AddLine(14, colorCodes.TIP.."Нажмите Ctrl+D, чтобы показать изменения характеристик.")
 	end
 
 	-- Pathing distance
 	tooltip:AddSeparator(14)
 	if node.path and #node.path > 0 then
 		if self.traceMode and isValueInArray(self.tracePath, node) then
-			tooltip:AddLine(14, "^7"..#self.tracePath .. " nodes in trace path")
+			tooltip:AddLine(14, "^7Узлов на выбранном пути: " .. #self.tracePath)
 			tooltip:AddLine(14, colorCodes.TIP)
 		else
-			tooltip:AddLine(14, "^7"..node.pathDist .. " points to node" .. (#node.intuitiveLeapLikesAffecting > 0 and " ^8(Can be allocated without pathing to it)" or ""))
+			tooltip:AddLine(14, "^7Очков до узла: " .. node.pathDist .. (#node.intuitiveLeapLikesAffecting > 0 and " ^8(Можно выделить без соединения с древом)" or ""))
 			tooltip:AddLine(14, colorCodes.TIP)
 			if #node.path > 1 then
 				-- Handy hint!
-				tooltip:AddLine(14, "Tip: To reach this node by a different path, hold Shift, then trace the path and click this node")
+				tooltip:AddLine(14, "Чтобы провести другой путь к этому узлу, удерживайте Shift, проложите путь и нажмите на узел.")
 			end
 		end
 	end
@@ -2091,12 +2090,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 		if dependCount > 0 then
 			tooltip:AddSeparator(14)
-			tooltip:AddLine(14, "^7"..dependCount .. " points gained from unallocating these nodes")
-			tooltip:AddLine(14, "^xFFD700"..formatNumSep(dependCount * goldCost) .. " Gold ^7required to unallocate these nodes")
+			tooltip:AddLine(14, "^7Очков при сбросе связанных узлов: " .. dependCount)
+			tooltip:AddLine(14, "^7Золота для сброса связанных узлов: ^xFFD700" .. formatNumSep(dependCount * goldCost))
 			tooltip:AddLine(14, colorCodes.TIP)
 		end
 	elseif node.alloc then
-		tooltip:AddLine(14, "^xFFD700"..formatNumSep(#node.depends * goldCost) .. " Gold ^7required to unallocate this node")
+		tooltip:AddLine(14, "^7Золота для сброса узла: ^xFFD700" .. formatNumSep(#node.depends * goldCost))
 		tooltip:AddLine(14, colorCodes.TIP)
 	end
 
@@ -2121,18 +2120,18 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	end
 
 	if node.type == "Socket" then
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+		tooltip:AddLine(14, colorCodes.TIP.."Удерживайте Shift или Ctrl, чтобы скрыть подсказку.")
 	else
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
+		tooltip:AddLine(14, colorCodes.TIP.."Удерживайте Ctrl, чтобы скрыть подсказку.")
+		tooltip:AddLine(14, colorCodes.TIP.."Нажмите Ctrl+C, чтобы скопировать текст узла.")
 	end
 	-- Per-node author note (Shift+Right-Click to set/edit) emitted into the PoE2 .build export.
 	if node.id and build.spec and build.spec.nodeNotes then
 		local existing = build.spec.nodeNotes[node.id]
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(14, colorCodes.TIP.."Shift + Right-Click to add a build note (PoE2 .build export)")
+		tooltip:AddLine(14, colorCodes.TIP.."Shift + правая кнопка мыши — добавить заметку к узлу (.build)")
 		if existing and existing ~= "" then
-			tooltip:AddBuildPlannerNote(14, existing, "^7Note: ")
+			tooltip:AddBuildPlannerNote(14, existing, "^7Заметка: ")
 		end
 	end
 end
